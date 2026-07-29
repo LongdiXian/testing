@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ brand }} | Outdoor Multi-Function Lighting{% endblock %}</title>
+  <meta name="description" content="Demo B2B independent website for outdoor multifunctional lighting products.">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="nav" id="top">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="AURA LUX PRO Home">
+        <span class="brand-mark">A</span>
+        <span class="brand-text"><strong>AURA LUX</strong><em>PRO</em></span>
+      </a>
+      <button class="nav-toggle" data-nav-toggle aria-label="Open navigation">☰</button>
+      <nav class="nav-links" data-nav-menu>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('products') }}">Products</a>
+        <a href="{{ url_for('projects') }}">Projects</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        {% if session.get('user') %}
+          <a href="{{ url_for('dashboard') }}">Dashboard</a>
+          <a class="btn btn-outline" href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+          <a class="btn btn-outline" href="{{ url_for('login') }}">Demo Login</a>
+        {% endif %}
+        <a class="btn btn-primary" href="{{ url_for('contact') }}">Request Quote</a>
+      </nav>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-wrap">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div>
+          <div class="brand footer-brand"><span class="brand-mark">A</span><span class="brand-text"><strong>AURA LUX</strong><em>PRO</em></span></div>
+          <p>Demo overseas B2B independent site for outdoor multi-function lighting products.</p>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <a href="{{ url_for('products', category='Industrial Flood Lights') }}">Industrial Flood Lights</a>
+          <a href="{{ url_for('products', category='Solar Outdoor Lights') }}">Solar Outdoor Lights</a>
+          <a href="{{ url_for('products', category='Emergency Site Towers') }}">Emergency Towers</a>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <a href="{{ url_for('about') }}">About</a>
+          <a href="{{ url_for('projects') }}">Projects</a>
+          <a href="{{ url_for('contact') }}">Contact</a>
+        </div>
+        <div>
+          <h4>Demo Contact</h4>
+          <p>sales@auraluxpro-demo.com<br>+1 555 0198 220<br>Shenzhen · Hong Kong · Dubai</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© {{ year }} {{ brand }}. Demo website only.</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+  </div>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

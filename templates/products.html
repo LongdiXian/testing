@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Products | {{ brand }}{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+  <div>
+    <div class="eyebrow">Product Catalogue</div>
+    <h1>Outdoor multi-function lighting for professional buyers.</h1>
+    <p>Search demo products by category, application or specification. All content is fake demo data for EC2 presentation.</p>
+  </div>
+</section>
+
+<section class="section toolbar">
+  <form class="filter-form" method="get">
+    <input type="text" name="q" placeholder="Search solar, IP66, tower..." value="{{ keyword }}">
+    <select name="category">
+      <option value="All">All Categories</option>
+      {% for c in categories %}
+        <option value="{{ c }}" {% if c == active_category %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-primary" type="submit">Search</button>
+  </form>
+</section>
+
+<section class="product-grid section catalog-grid">
+  {% for product in products %}
+  <article class="product-card">
+    <a href="{{ url_for('product_detail', slug=product.slug) }}" class="product-image-wrap">
+      <img src="{{ product.image }}" alt="{{ product.name }}">
+      <span class="badge">{{ product.ip_rating }}</span>
+    </a>
+    <div class="product-card-body">
+      <p class="sku">{{ product.sku }} · {{ product.category }}</p>
+      <h3>{{ product.name }}</h3>
+      <p>{{ product.summary }}</p>
+      <div class="mini-specs">
+        <span>Power: {{ product.power }}</span>
+        <span>MOQ: {{ product.moq }}</span>
+        <span>Warranty: {{ product.warranty }}</span>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-dark" href="{{ url_for('product_detail', slug=product.slug) }}">Details</a>
+        <a class="btn btn-outline-dark" href="{{ url_for('contact') }}?product={{ product.name }}">Quote</a>
+      </div>
+    </div>
+  </article>
+  {% else %}
+  <div class="empty-state">No products found. Try another keyword.</div>
+  {% endfor %}
+</section>
+{% endblock %}

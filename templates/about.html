@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}About | {{ brand }}{% endblock %}
+{% block content %}
+<section class="page-hero about-hero">
+  <div>
+    <div class="eyebrow">About the Demo Company</div>
+    <h1>Export-focused lighting manufacturer for demanding outdoor environments.</h1>
+    <p>AURA LUX PRO is a fictional brand created for EC2 website demonstration. It presents a premium B2B independent-site style for outdoor multifunctional lighting products.</p>
+  </div>
+</section>
+
+<section class="section about-grid">
+  <div class="info-card large">
+    <h2>Factory Capability</h2>
+    <p>Demo factory capacity includes die-casting, optical design, waterproof assembly, aging test, packaging customization and export documentation.</p>
+    <div class="stat-grid">
+      <div><strong>18,000㎡</strong><span>Demo facility</span></div>
+      <div><strong>12</strong><span>Assembly lines</span></div>
+      <div><strong>35+</strong><span>Export markets</span></div>
+    </div>
+  </div>
+  <div class="info-card large dark-card">
+    <h2>Quality Process</h2>
+    <ul class="check-list light">
+      <li>Incoming material inspection</li>
+      <li>Optical and electrical testing</li>
+      <li>High-low temperature cycling</li>
+      <li>Waterproof and aging test</li>
+      <li>Final shipment inspection</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section timeline">
+  <div><span>01</span><h3>Requirement Review</h3><p>Buyer shares site type, target lux level, pole height and order quantity.</p></div>
+  <div><span>02</span><h3>Engineering Proposal</h3><p>Sales engineer recommends model, optics, CCT, mounting and packing plan.</p></div>
+  <div><span>03</span><h3>Sample & Production</h3><p>Sample confirmation, mass production, testing and export delivery.</p></div>
+</section>
+{% endblock %}

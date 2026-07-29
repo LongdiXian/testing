@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | {{ brand }}{% endblock %}
+{% block content %}
+<section class="page-hero compact dashboard-hero">
+  <div>
+    <div class="eyebrow">Demo Sales Dashboard</div>
+    <h1>Inquiry management preview.</h1>
+    <p>Logged in as {{ session.user.name }}. This is a local JSON demo, not a production CRM.</p>
+  </div>
+</section>
+<section class="section metric-grid">
+  <div class="metric-card"><span>Total Leads</span><strong>{{ stats.leads }}</strong></div>
+  <div class="metric-card"><span>New Leads</span><strong>{{ stats.new }}</strong></div>
+  <div class="metric-card"><span>Products</span><strong>{{ stats.products }}</strong></div>
+  <div class="metric-card"><span>Countries</span><strong>{{ stats.countries }}</strong></div>
+</section>
+<section class="section table-section">
+  <div class="section-head"><h2>Latest RFQs</h2><a class="btn btn-outline-dark" href="{{ url_for('contact') }}">Add demo lead</a></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Date</th><th>Company</th><th>Name</th><th>Country</th><th>Product</th><th>Quantity</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for l in leads %}
+        <tr>
+          <td>{{ l.created_at }}</td><td>{{ l.company }}</td><td>{{ l.name }}</td><td>{{ l.country }}</td><td>{{ l.product }}</td><td>{{ l.quantity }}</td><td><span class="badge table-badge">{{ l.status }}</span></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7">No demo leads yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

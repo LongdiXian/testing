@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Demo Login | {{ brand }}{% endblock %}
+{% block content %}
+<section class="auth-section">
+  <form class="auth-card" method="post">
+    <div class="eyebrow dark">Demo Admin</div>
+    <h1>Login to inquiry dashboard</h1>
+    <p>Use the demo account below. No real user system is connected.</p>
+    <label>Email<input name="email" type="email" value="{{ demo_user.email }}"></label>
+    <label>Password<input name="password" type="password" value="{{ demo_user.password }}"></label>
+    <button class="btn btn-primary" type="submit">Login</button>
+    <div class="demo-cred">{{ demo_user.email }} / {{ demo_user.password }}</div>
+  </form>
+</section>
+{% endblock %}

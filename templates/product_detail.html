@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} | {{ brand }}{% endblock %}
+{% block content %}
+<section class="product-detail section">
+  <div class="detail-gallery">
+    <img class="main-product-img" src="{{ product.image }}" alt="{{ product.name }}">
+    <div class="thumb-grid">
+      {% for img in product.gallery %}
+        <img src="{{ img }}" alt="{{ product.name }} sample image">
+      {% endfor %}
+    </div>
+  </div>
+  <div class="detail-copy">
+    <div class="eyebrow dark">{{ product.category }} · {{ product.sku }}</div>
+    <h1>{{ product.name }}</h1>
+    <p class="lead">{{ product.summary }}</p>
+    <div class="detail-actions">
+      <a class="btn btn-primary" href="{{ url_for('contact') }}?product={{ product.name }}">Request Quote</a>
+      <a class="btn btn-outline-dark" href="{{ url_for('products') }}">Back to Products</a>
+    </div>
+    <div class="spec-table">
+      <div><span>Power</span><strong>{{ product.power }}</strong></div>
+      <div><span>Lumen Output</span><strong>{{ product.lumen }}</strong></div>
+      <div><span>IP / IK Rating</span><strong>{{ product.ip_rating }}</strong></div>
+      <div><span>CCT</span><strong>{{ product.cct }}</strong></div>
+      <div><span>Material</span><strong>{{ product.material }}</strong></div>
+      <div><span>Warranty</span><strong>{{ product.warranty }}</strong></div>
+      <div><span>MOQ</span><strong>{{ product.moq }}</strong></div>
+      <div><span>Lead Time</span><strong>{{ product.lead_time }}</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="section detail-columns">
+  <div class="info-card">
+    <h2>Key Features</h2>
+    <ul class="check-list">
+      {% for f in product.features %}<li>{{ f }}</li>{% endfor %}
+    </ul>
+  </div>
+  <div class="info-card">
+    <h2>Applications</h2>
+    <ul class="check-list">
+      {% for a in product.applications %}<li>{{ a }}</li>{% endfor %}
+    </ul>
+  </div>
+  <div class="info-card">
+    <h2>Certifications</h2>
+    <div class="cert-list">
+      {% for c in product.certifications %}<span>{{ c }}</span>{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if related %}
+<section class="section">
+  <div class="section-head"><h2>Related Products</h2><a class="text-link" href="{{ url_for('products') }}">All products →</a></div>
+  <div class="related-grid">
+    {% for p in related %}
+      <a class="related-card" href="{{ url_for('product_detail', slug=p.slug) }}">
+        <img src="{{ p.image }}" alt="{{ p.name }}">
+        <span>{{ p.name }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

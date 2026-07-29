@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Projects | {{ brand }}{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+  <div>
+    <div class="eyebrow">Project References</div>
+    <h1>Demo case studies for global outdoor lighting buyers.</h1>
+    <p>These are fictional B2B reference cases. Replace them with real project photos, performance data and customer approval before public use.</p>
+  </div>
+</section>
+<section class="section case-grid">
+  {% for c in case_studies %}
+  <article class="case-card">
+    <img src="{{ c.image }}" alt="{{ c.title }}">
+    <div>
+      <span class="badge dark-badge">{{ c.location }}</span>
+      <h2>{{ c.title }}</h2>
+      <p>{{ c.result }}</p>
+      <strong>{{ c.products }}</strong>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

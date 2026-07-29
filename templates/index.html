@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}{{ brand }} | Premium Outdoor Multi-Function Lighting{% endblock %}
+{% block content %}
+<section class="hero-section">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="eyebrow">B2B Outdoor Lighting Manufacturer · OEM / ODM</div>
+    <h1>Outdoor lighting systems built for extreme sites and global projects.</h1>
+    <p>High-output floodlights, solar hybrid systems, smart area lights and emergency towers for ports, mines, resorts, logistics hubs and infrastructure projects.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ url_for('products') }}">Explore Products</a>
+      <a class="btn btn-glass" href="{{ url_for('contact') }}">Request B2B Quote</a>
+    </div>
+    <div class="hero-metrics">
+      <div><strong>IP66+</strong><span>Weatherproof range</span></div>
+      <div><strong>7 yrs</strong><span>Max warranty</span></div>
+      <div><strong>48h</strong><span>Demo quotation</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section partners-strip">
+  <span>Trusted demo applications</span>
+  <strong>Ports</strong><strong>Mining</strong><strong>Logistics</strong><strong>Resorts</strong><strong>Emergency</strong>
+</section>
+
+<section class="section split-section">
+  <div>
+    <div class="eyebrow dark">Product architecture</div>
+    <h2>One portfolio for outdoor safety, energy saving and project-grade durability.</h2>
+  </div>
+  <p>From solar hybrid floodlights to industrial high mast systems, each demo product is structured for overseas B2B buyers: specifications, MOQ, warranty, applications and inquiry workflow.</p>
+</section>
+
+<section class="product-grid section">
+  {% for product in products %}
+  <article class="product-card">
+    <a href="{{ url_for('product_detail', slug=product.slug) }}" class="product-image-wrap">
+      <img src="{{ product.image }}" alt="{{ product.name }}">
+      <span class="badge">{{ product.category }}</span>
+    </a>
+    <div class="product-card-body">
+      <p class="sku">{{ product.sku }}</p>
+      <h3>{{ product.name }}</h3>
+      <p>{{ product.summary }}</p>
+      <div class="spec-row"><span>{{ product.power }}</span><span>{{ product.ip_rating }}</span></div>
+      <a class="text-link" href="{{ url_for('product_detail', slug=product.slug) }}">View details →</a>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+
+<section class="section capability-panel">
+  <div class="capability-copy">
+    <div class="eyebrow">Why buyers choose us</div>
+    <h2>Designed for procurement teams, engineering contractors and distributors.</h2>
+    <p>Demo content includes quotation capture, product filtering, product detail pages, case studies and a simple protected dashboard for inquiry management.</p>
+  </div>
+  <div class="capability-list">
+    <div><span>01</span><strong>OEM / ODM ready</strong><p>Private label, packaging and optical configuration demo support.</p></div>
+    <div><span>02</span><strong>Project consulting</strong><p>Lighting layout, beam angle recommendation and BOM proposal.</p></div>
+    <div><span>03</span><strong>Export documentation</strong><p>Demo CE, RoHS, test report and commercial invoice workflow.</p></div>
+  </div>
+</section>
+
+<section class="section cta-band">
+  <div>
+    <h2>Ready to build an outdoor lighting catalogue for overseas buyers?</h2>
+    <p>This is a demo site. Replace the data, images and contact information with real company assets before launch.</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('contact') }}">Send Inquiry</a>
+</section>
+{% endblock %}

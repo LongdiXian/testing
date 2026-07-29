@@ -1,0 +1,38 @@
+[
+  {
+    "id": 10003,
+    "created_at": "2026-07-21 10:24:11",
+    "company": "Atlas Mining Services",
+    "name": "Michael Reed",
+    "email": "m.reed@example.com",
+    "country": "Australia",
+    "product": "BEACON Tower Emergency Lighting System",
+    "quantity": "16 sets",
+    "message": "Need solar hybrid tower lights for temporary night work zones.",
+    "status": "New"
+  },
+  {
+    "id": 10002,
+    "created_at": "2026-07-18 16:35:02",
+    "company": "NordPort Logistics",
+    "name": "Sofia Larsen",
+    "email": "sofia@example.com",
+    "country": "Netherlands",
+    "product": "TITAN Mast Pro LED High Mast Light",
+    "quantity": "40 pcs",
+    "message": "Looking for a glare-controlled lighting design for a container yard.",
+    "status": "New"
+  },
+  {
+    "id": 10001,
+    "created_at": "2026-07-12 08:10:44",
+    "company": "Gulf Safety Projects",
+    "name": "Ahmed Khan",
+    "email": "ahmed@example.com",
+    "country": "UAE",
+    "product": "NOVA X9 Solar Hybrid Floodlight",
+    "quantity": "300 pcs",
+    "message": "Please quote 120W model with microwave sensor and 5-year warranty.",
+    "status": "New"
+  }
+]

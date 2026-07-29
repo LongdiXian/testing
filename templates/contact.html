@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Contact / RFQ | {{ brand }}{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+  <div>
+    <div class="eyebrow">Request for Quotation</div>
+    <h1>Send a B2B inquiry for outdoor lighting projects.</h1>
+    <p>Demo form only. Submissions are saved locally in <code>data/leads.json</code> and shown in the demo dashboard.</p>
+  </div>
+</section>
+<section class="section contact-layout">
+  <form class="rfq-form" method="post">
+    <div class="form-grid">
+      <label>Company<input name="company" required placeholder="Company name"></label>
+      <label>Contact Name<input name="name" required placeholder="Your name"></label>
+      <label>Email<input name="email" type="email" required placeholder="name@company.com"></label>
+      <label>Country / Market<input name="country" placeholder="UAE, Australia, USA..."></label>
+      <label>Product Interest
+        <select name="product">
+          <option value="">General inquiry</option>
+          {% for p in products %}<option value="{{ p.name }}" {% if request.args.get('product') == p.name %}selected{% endif %}>{{ p.name }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Estimated Quantity<input name="quantity" placeholder="e.g. 100 pcs / 20 sets"></label>
+    </div>
+    <label>Project Details<textarea name="message" rows="6" placeholder="Application site, pole height, power preference, certification request, target delivery date..."></textarea></label>
+    <button class="btn btn-primary" type="submit">Submit Demo Inquiry</button>
+  </form>
+  <aside class="contact-card">
+    <h2>Demo sales office</h2>
+    <p><strong>Email</strong><br>sales@auraluxpro-demo.com</p>
+    <p><strong>Phone</strong><br>+1 555 0198 220</p>
+    <p><strong>Export markets</strong><br>Middle East · Europe · Australia · Southeast Asia · North America</p>
+    <div class="note-box">For real deployment, replace demo email with SMTP integration or CRM API.</div>
+  </aside>
+</section>
+{% endblock %}

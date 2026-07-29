@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Not Found | {{ brand }}{% endblock %}
+{% block content %}
+<section class="auth-section">
+  <div class="auth-card center-card">
+    <h1>404</h1>
+    <p>The page or product could not be found.</p>
+    <a class="btn btn-primary" href="{{ url_for('index') }}">Back Home</a>
+  </div>
+</section>
+{% endblock %}
